@@ -1,62 +1,47 @@
 # Deko Puzzle
 
-Ein interaktives Puzzle mit 8 Feldern, das mit NFC-Tags erkennt,
+Ein interaktives Wandpuzzle mit 8 Feldern. Mit NFC-Tags wird erkannt,
 ob die Puzzleteile richtig liegen.
 
-Unter jedem Teil klebt ein NFC-Tag. Jedes Feld hat ein eigenes Lesegerät.
-Ein Modulino Pixels zeigt den Fortschritt an: Pro richtig gelegtem Teil
-leuchtet eine LED grün.
+Unter jedem Teil klebt ein NFC-Tag und hinter jedem Feld ist ein Lesegerät.
+Die LEDs vom Modulino Pixels zeigen an, ob ein Teil richtig ist.
 
 Projekt im Studiengang Digital Design, OST – Informatikseminar 1, HS26
-Team: Gruppe 7 - Amy, Chantal und Yanick
-
-## Skizze
-![Skizze des Aufbaus](skizze.jpg)
+Team: Gruppe 7 – Amy, Chantal und Yanick
 
 ## Material
 - Board mit MicroPython
-- 8 NFC-Lesegeräte PN532 (im I2C-Modus)
-- I2C-Multiplexer mit 8 Ports (TCA9548A)
-- Modulino Pixels (8 LEDs)
-- 8 NFC-Tags (einer pro Puzzleteil)
+- 8 NFC-Lesegeräte PN532
+- I2C-Multiplexer TCA9548A
+- Modulino Pixels
+- 8 NFC-Tags
 
 ## Aufbau
-Das Puzzle hat 8 Felder (0–7), angeordnet in 4 Reihen mit je 2 Feldern.
-Unter jedem Feld liegt ein Lesegerät.
-Jedes Lesegerät ist am Port mit derselben Nummer am Multiplexer angeschlossen:
-Feld 0 an Port 0, Feld 1 an Port 1 usw.
-Der Multiplexer ist nötig, weil alle PN532 dieselbe I2C-Adresse haben.
-Der Modulino Pixels ist direkt am Board angeschlossen.
+Das Puzzle hat 8 Felder (0–7). Jedes Lesegerät ist am Multiplexer
+am Port mit der gleichen Nummer angeschlossen, also Feld 0 an Port 0 usw.
+Den Multiplexer brauchen wir, weil alle PN532 die gleiche I2C-Adresse haben.
 
 ## Logik
-Für alle Ports:
-1. Den Tag auf dem Feld lesen.
-2. Ist die UID gleich der richtigen UID aus der Liste `tags`:
-   «korrekt» ausgeben und in `korrekte_tags` für diesen Port `True` speichern.
-3. Sonst: «inkorrekt» ausgeben und `False` speichern.
+Das Programm schaut die ganze Zeit bei allen Feldern, ob ein Teil hingelegt wird.
 
-Fortschritt anzeigen:
-Alle `True` in der Liste `korrekte_tags` zählen.
-So viele LEDs leuchten auf dem Pixels grün.
+- Wenn das Teil richtig ist, blinken die LEDs grün.
+- Wenn es falsch ist, blinken sie rot.
+- Für jedes richtige Teil leuchtet danach eine LED blau.
+- Wenn alle 8 Teile richtig sind, steht im Terminal «Puzzle gelöst!».
 
-Beispiel:
+Welches Teil auf welches Feld gehört, steht im Code in `LOESUNG`.
 
-| Port | Tag (richtige UID) | Korrekt |
-|------|--------------------|---------|
-| 0    | 0x45               | False   |
-| 1    | 0x89               | True    |
-| …    | …                  | …       |
+## Tags auslesen
+Bevor das Puzzle funktioniert, muss man zuerst alle Tags auslesen.
+Jeder Tag hat eine eigene Nummer (UID).
 
-→ Fortschritt: 1 LED leuchtet grün.
+1. Ein Puzzleteil auf ein Lesegerät legen und die UID ablesen, z. B. `170BF0BD`.
+2. Die UID aufschreiben, zusammen mit dem Feld, auf das das Teil gehört.
+3. Das mit allen 8 Teilen machen.
+4. Die UIDs umschreiben, z. B. `170BF0BD` zu `b'\x17\x0b\xf0\xbd'`.
+5. Alle UIDs beim richtigen Port in `LOESUNG` eintragen.
 
 ## Installation
 1. Die Bibliotheken `pn532` und `modulino` auf das Board laden.
-2. `main.py` auf das Board kopieren.
+2. `WandPuzzle.py` auf das Board kopieren.
 3. Das Programm starten.
-
-## Lösung anpassen
-Die richtigen UIDs stehen im Code in der Liste `tags`,
-eine Zeile pro Port.
-1. Mit `Test_Lesegeraet.py` den Tag eines Puzzleteils auslesen.
-2. Die UID, z. B. `170BF0BD`, umschreiben zu `b'\x1# DekoPuzzle
-Informatikseminar 1 - Prototyp Projekt
