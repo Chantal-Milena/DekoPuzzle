@@ -7,6 +7,7 @@ Unter jedem Teil klebt ein NFC-Tag und hinter jedem Feld ist ein Lesegerät.
 Die LEDs vom Modulino Pixels zeigen an, ob ein Teil richtig ist.
 
 Projekt im Studiengang Digital Design, OST – Informatikseminar 1, HS26
+
 Team: Gruppe 7 – Amy, Chantal und Yanick
 
 ## Material
