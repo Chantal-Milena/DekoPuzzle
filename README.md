@@ -1,7 +1,7 @@
 # Deko Puzzle
 
-Ein interaktives Wandpuzzle mit 8 Feldern. Mit NFC-Tags wird erkannt,
-ob die Puzzleteile richtig liegen.
+Ein interaktives Wandpuzzle für Seniorinnen und Senioren mit 8 Feldern.
+Mit NFC-Tags wird erkannt, ob die Puzzleteile richtig liegen.
 
 Unter jedem Teil klebt ein NFC-Tag und hinter jedem Feld ist ein Lesegerät.
 Die LEDs vom Modulino Pixels zeigen an, ob ein Teil richtig ist.
@@ -36,10 +36,11 @@ Welches Teil auf welches Feld gehört, steht im Code in `LOESUNG`.
 Bevor das Puzzle funktioniert, muss man zuerst alle Tags auslesen.
 Jeder Tag hat eine eigene Nummer (UID).
 
-1. Ein Puzzleteil auf ein Lesegerät legen und die UID ablesen, z. B. `170BF0BD`.
+1. Das Programm starten und ein Puzzleteil auf ein Lesegerät legen.
+   Im Terminal steht dann die UID, z. B. `Base 1: UID 170bf0bd`.
 2. Die UID aufschreiben, zusammen mit dem Feld, auf das das Teil gehört.
 3. Das mit allen 8 Teilen machen.
-4. Die UIDs umschreiben, z. B. `170BF0BD` zu `b'\x17\x0b\xf0\xbd'`.
+4. Die UIDs umschreiben, z. B. `170bf0bd` zu `b'\x17\x0b\xf0\xbd'`.
 5. Alle UIDs beim richtigen Port in `LOESUNG` eintragen.
 
 ## Installation
