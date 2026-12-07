@@ -1,49 +1,49 @@
 # Deko Puzzle
 
-Ein interaktives Wandpuzzle für Seniorinnen und Senioren mit 8 Feldern.
-Mit NFC-Tags wird erkannt, ob die Puzzleteile richtig liegen.
+An interactive wall puzzle for seniors with 8 fields.
+NFC tags are used to detect whether the puzzle pieces are placed correctly.
 
-Unter jedem Teil klebt ein NFC-Tag und hinter jedem Feld ist ein Lesegerät.
-Die LEDs vom Modulino Pixels zeigen an, ob ein Teil richtig ist.
+Each piece has an NFC tag attached to its underside, and there is a reader behind each field.
+The LEDs on the Modulino Pixels show whether a piece is correct.
 
-Projekt im Studiengang Digital Design, OST – Informatikseminar 1, HS26
+Project in the Digital Design degree programme, OST – Informatikseminar 1, HS26
 
-Team: Gruppe 7 – Amy, Chantal und Yanick
+Team: Group 7 – Amy, Chantal and Yanick
 
-## Material
-- Board mit MicroPython
-- 8 NFC-Lesegeräte PN532
-- I2C-Multiplexer TCA9548A
+## Materials
+- Board with MicroPython
+- 8 PN532 NFC readers
+- TCA9548A I2C multiplexer
 - Modulino Pixels
-- 8 NFC-Tags
+- 8 NFC tags
 
-## Aufbau
-Das Puzzle hat 8 Felder (0–7). Jedes Lesegerät ist am Multiplexer
-am Port mit der gleichen Nummer angeschlossen, also Feld 0 an Port 0 usw.
-Den Multiplexer brauchen wir, weil alle PN532 die gleiche I2C-Adresse haben.
+## Setup
+The puzzle has 8 fields (0–7). Each reader is connected to the multiplexer
+port with the same number, so field 0 goes to port 0, and so on.
+We need the multiplexer because all PN532 readers have the same I2C address.
 
-## Logik
-Das Programm schaut die ganze Zeit bei allen Feldern, ob ein Teil hingelegt wird.
+## Logic
+The program continuously checks all fields to see if a piece has been placed.
 
-- Wenn das Teil richtig ist, blinken die LEDs grün.
-- Wenn es falsch ist, blinken sie rot.
-- Für jedes richtige Teil leuchtet danach eine LED blau.
-- Wenn alle 8 Teile richtig sind, steht im Terminal «Puzzle gelöst!».
+- If the piece is correct, the LEDs flash green.
+- If it is wrong, they flash red.
+- After that, one LED lights up blue for each correct piece.
+- When all 8 pieces are correct, the terminal shows «Puzzle gelöst!» (Puzzle solved!).
 
-Welches Teil auf welches Feld gehört, steht im Code in `LOESUNG`.
+Which piece belongs on which field is defined in `LOESUNG` in the code.
 
-## Tags auslesen
-Bevor das Puzzle funktioniert, muss man zuerst alle Tags auslesen.
-Jeder Tag hat eine eigene Nummer (UID).
+## Reading the tags
+Before the puzzle works, you first need to read all the tags.
+Each tag has its own number (UID).
 
-1. Das Programm starten und ein Puzzleteil auf ein Lesegerät legen.
-   Im Terminal steht dann die UID, z. B. `Base 1: UID 170bf0bd`.
-2. Die UID aufschreiben, zusammen mit dem Feld, auf das das Teil gehört.
-3. Das mit allen 8 Teilen machen.
-4. Die UIDs umschreiben, z. B. `170bf0bd` zu `b'\x17\x0b\xf0\xbd'`.
-5. Alle UIDs beim richtigen Port in `LOESUNG` eintragen.
+1. Start the program and place a puzzle piece on a reader.
+   The terminal then shows the UID, e.g. `Base 1: UID 170bf0bd`.
+2. Write down the UID together with the field the piece belongs on.
+3. Repeat this for all 8 pieces.
+4. Convert the UIDs, e.g. `170bf0bd` to `b'\x17\x0b\xf0\xbd'`.
+5. Enter each UID at the correct port in `LOESUNG`.
 
 ## Installation
-1. Die Bibliotheken `pn532` und `modulino` auf das Board laden.
-2. `WandPuzzle.py` auf das Board kopieren.
-3. Das Programm starten.
+1. Upload the `pn532` and `modulino` libraries to the board.
+2. Copy `WandPuzzle.py` to the board.
+3. Start the program.
