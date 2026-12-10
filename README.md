@@ -60,5 +60,6 @@ LOESUNG = [
 ## How to run
 
 1. Install MicroPython on the Arduino Nano ESP32.
-2. Copy `main.py`, `pn532.py` and the `modulino` library onto the board.
-3. Restart the board. The puzzle starts automatically.
+2. Copy `WandPuzzle.py` onto the board and save it as `main.py`, so it starts automatically.
+3. Copy `pn532.py` and the `modulino` library onto the board.
+4. Restart the board. The puzzle starts automatically.
