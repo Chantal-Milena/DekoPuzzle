@@ -5,7 +5,7 @@ An interactive wall puzzle for senior residents in a care home. Each puzzle piec
 *Informatikseminar 1 (HS26), OST, Group 7: Amy, Chantal, Yanick*
 
 ## Deko Puzzle on the wall
-<img width="561" height="451" alt="hero-shot" src="https://github.com/user-attachments/assets/6f203e3b-222a-44e8-9e57-754f3089f141" />
+<img width="2048" height="1366" alt="hero-shot" src="https://github.com/user-attachments/assets/7da3551f-e980-4c1d-ab9a-edfd50832384" />
 
 The puzzle is designed for 8 pieces. The current version runs with 6.
 
