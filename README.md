@@ -1,49 +1,63 @@
 # Deko Puzzle
 
-An interactive wall puzzle for seniors with 8 fields.
-NFC tags are used to detect whether the puzzle pieces are placed correctly.
+An interactive wall puzzle for senior residents in a care home. Each puzzle piece contains an NFC tag. Readers behind the wooden board check if a piece is on the right field, and LEDs show the result.
 
-Each piece has an NFC tag attached to its underside, and there is a reader behind each field.
-The LEDs on the Modulino Pixels show whether a piece is correct.
+*Informatikseminar 1 (HS26), OST, Group 7: Amy, Chantal, Yanick*
 
-Project in the Digital Design degree programme, OST – Informatikseminar 1, HS26
+![Deko Puzzle on the wall](images/hero-shot.jpg)
 
-Team: Group 7 – Amy, Chantal and Yanick
+The puzzle is designed for 8 pieces. The current version runs with 6.
 
-## Materials
-- Board with MicroPython
-- 8 PN532 NFC readers
-- TCA9548A I2C multiplexer
-- Modulino Pixels
-- 8 NFC tags
+## How it works
 
-## Setup
-The puzzle has 8 fields (0–7). Each reader is connected to the multiplexer
-port with the same number, so field 0 goes to port 0, and so on.
-We need the multiplexer because all PN532 readers have the same I2C address.
+1. A person places a puzzle piece on a field.
+2. The NFC reader behind the field reads the tag in the piece.
+3. The microcontroller checks if it is the right piece for this field.
+4. The LEDs give feedback:
+   - **Correct:** blink green 3 times
+   - **Wrong:** blink red 3 times
+   - **Progress:** one blue LED for each correct piece
 
-## Logic
-The program continuously checks all fields to see if a piece has been placed.
+## Hardware
 
-- If the piece is correct, the LEDs flash green.
-- If it is wrong, they flash red.
-- After that, one LED lights up blue for each correct piece.
-- When all 8 pieces are correct, the terminal shows «Puzzle gelöst!» (Puzzle solved!).
+- Arduino Nano ESP32 (runs the MicroPython code)
+- 6× PN532 NFC reader (one behind each field)
+- 6× NFC tag (one in each puzzle piece)
+- I2C multiplexer hub (connects all readers)
+- Arduino Modulino Pixels (8 LEDs)
 
-Which piece belongs on which field is defined in `LOESUNG` in the code.
+```mermaid
+flowchart LR
+    T["NFC tags"] -.-> R["6× NFC reader"]
+    R --> H["I2C hub"]
+    H -- "I2C 1 (D5/D6)" --> M["Arduino Nano ESP32"]
+    M -- "I2C 0" --> P["Modulino Pixels"]
+```
 
-## Reading the tags
-Before the puzzle works, you first need to read all the tags.
-Each tag has its own number (UID).
+All readers have the same address, so they cannot share one cable directly. The hub switches between them, so the microcontroller talks to one reader at a time.
 
-1. Start the program and place a puzzle piece on a reader.
-   The terminal then shows the UID, e.g. `Base 1: UID 170bf0bd`.
-2. Write down the UID together with the field the piece belongs on.
-3. Repeat this for all 8 pieces.
-4. Convert the UIDs, e.g. `170bf0bd` to `b'\x17\x0b\xf0\xbd'`.
-5. Enter each UID at the correct port in `LOESUNG`.
+## How the code works
 
-## Installation
-1. Upload the `pn532` and `modulino` libraries to the board.
-2. Copy `WandPuzzle.py` to the board.
-3. Start the program.
+**Setup (runs once)**
+- Connect to the hub and start the 6 readers. If one reader is missing, the others still work.
+- `LOESUNG` is the list of correct tag IDs. Position 0 is field 0, position 1 is field 1, and so on. In the code, a field is called *Base*.
+- The tag IDs were read once with `read_tags.py` and then written into this list.
+
+```python
+LOESUNG = [
+    unhexlify("BA8E689D"),  # Base 0
+    unhexlify("170BF0BD"),  # Base 1
+    ...
+]
+```
+
+**Main loop (runs forever)**
+- Every 50 ms, the code checks all readers one after another.
+- When a piece is placed, its ID is compared with `LOESUNG`. Then the LEDs blink green or red.
+- When a piece is removed, it only counts as removed after 1 second. This prevents false alarms when a reader loses the tag for a moment.
+
+## How to run
+
+1. Install MicroPython on the Arduino Nano ESP32.
+2. Copy `main.py`, `pn532.py` and the `modulino` library onto the board.
+3. Restart the board. The puzzle starts automatically.
